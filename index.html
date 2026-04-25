@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glow-bg">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <h1>Astra<span>Planner</span></h1>
+            </div>
+            <p class="subtitle">Smart multi-subject scheduling powered by logic</p>
+        </header>
+
+        <main>
+            <section class="config-card">
+                <form id="study-form">
+                    <div class="input-section">
+                        <label for="subjects">Subjects</label>
+                        <input type="text" id="subjects" placeholder="e.g. Math, Physics, Chemistry, English" required>
+                        <small>Separate with commas</small>
+                    </div>
+
+                    <div id="priority-container" class="priority-area hidden">
+                        <label>Adjust Priority (Difficulty)</label>
+                        <div id="priority-list" class="priority-list"></div>
+                    </div>
+
+                    <div class="input-grid">
+                        <div class="input-section">
+                            <label for="days">Days Remaining</label>
+                            <input type="number" id="days" min="1" value="7" required>
+                        </div>
+                        <div class="input-section">
+                            <label for="hours">Hours / Day</label>
+                            <input type="number" id="hours" min="1" max="24" value="4" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="generate-btn" class="primary-btn">
+                        <span>Generate Plan</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                </form>
+            </section>
+
+            <section id="results-section" class="results-area hidden">
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Hours</span>
+                        <span id="total-hours" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Subjects</span>
+                        <span id="subject-count" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Average per Day</span>
+                        <span id="avg-hours" class="stat-value">0h</span>
+                    </div>
+                </div>
+
+                <div id="schedule-grid" class="schedule-grid"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built for real students &bull; Organize your chaos</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
